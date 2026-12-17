@@ -122,17 +122,13 @@ function AnimatedCounter({ value, suffix }) {
     return () => controls.stop();
   }, [isInView, value, count]);
 
-   useEffect(() => {
-    document.title = "About | Nard.Dev";
-  }, []);
-
   return (
     <div ref={ref} className="flex items-center justify-center">
-      <motion.span className="text-3xl font-extrabold tracking-tight text-cyan-400 sm:text-4xl">
+      <motion.span className="text-3xl font-extrabold tracking-tight text-cyan-600 dark:text-cyan-400 sm:text-4xl">
         {rounded}
       </motion.span>
 
-      <span className="text-2xl font-bold text-cyan-400 sm:text-3xl">
+      <span className="text-2xl font-bold text-cyan-600 dark:text-cyan-400 sm:text-3xl">
         {suffix}
       </span>
     </div>
@@ -166,7 +162,7 @@ function StatCard({ stat, index }) {
         y: -8,
         scale: 1.04,
       }}
-      className="group relative overflow-hidden rounded-2xl border border-cyan-400/10 bg-[#101d30]/70 p-4 text-center shadow-lg shadow-black/10 backdrop-blur-md transition-all duration-500 hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-500/10 sm:p-5"
+      className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-lg shadow-slate-200/50 backdrop-blur-md transition-all duration-500 hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-500/10 dark:border-cyan-400/10 dark:bg-[#101d30]/70 dark:shadow-black/10 sm:p-5"
     >
       {/* HOVER GLOW */}
       <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/10 via-blue-500/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -189,11 +185,11 @@ function StatCard({ stat, index }) {
           suffix={stat.suffix}
         />
 
-        <h3 className="mt-2 text-xs font-bold uppercase tracking-wider text-white sm:text-sm">
+        <h3 className="mt-2 text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white sm:text-sm">
           {stat.label}
         </h3>
 
-        <p className="mt-1 text-[10px] text-slate-500 sm:text-xs">
+        <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400 sm:text-xs">
           {stat.description}
         </p>
       </div>
@@ -205,15 +201,19 @@ function StatCard({ stat, index }) {
 export function About() {
   const [isFlipped, setIsFlipped] = useState(false);
 
+  useEffect(() => {
+    document.title = "About | Nard.Dev";
+  }, []);
+
   return (
     <>
       <section
         id="about"
-        className="relative overflow-hidden bg-[#0b1120] px-5 py-24 text-white sm:px-8 lg:px-16"
+        className="relative overflow-hidden bg-slate-50 px-5 py-24 text-slate-900 transition-colors duration-300 dark:bg-[#0b1120] dark:text-white sm:px-8 lg:px-16"
       >
         {/* BACKGROUND GRID */}
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.035]"
+          className="pointer-events-none absolute inset-0 opacity-[0.035] dark:opacity-[0.035]"
           style={{
             backgroundImage:
               "linear-gradient(rgba(34,211,238,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.8) 1px, transparent 1px)",
@@ -238,16 +238,16 @@ export function About() {
           >
             <motion.span
               variants={fadeUp}
-              className="inline-block rounded-full border border-cyan-400/20 bg-cyan-400/5 px-5 py-2 text-xs font-semibold tracking-[0.25em] text-cyan-400"
+              className="inline-block rounded-full border border-cyan-500/20 bg-cyan-500/5 px-5 py-2 text-xs font-semibold tracking-[0.25em] text-cyan-700 dark:text-cyan-400"
             >
               GET TO KNOW ME
             </motion.span>
 
             <motion.h2
               variants={fadeUp}
-              className="mt-5 text-3xl font-extrabold sm:text-4xl lg:text-5xl"
+              className="mt-5 text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl lg:text-5xl"
             >
-              About <span className="text-cyan-400">Me</span>
+              About <span className="text-cyan-600 dark:text-cyan-400">Me</span>
             </motion.h2>
 
             <motion.div
@@ -269,18 +269,18 @@ export function About() {
             >
               <motion.p
                 variants={fadeUp}
-                className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400"
+                className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-cyan-700 dark:text-cyan-400"
               >
                 WELCOME TO MY PORTFOLIO
               </motion.p>
 
               <motion.h1
                 variants={fadeUp}
-                className="text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl"
+                className="text-4xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl"
               >
                 I'm Ferdinard
                 <br />
-                <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-cyan-600 via-blue-500 to-cyan-500 bg-clip-text text-transparent dark:from-cyan-400 dark:via-blue-400 dark:to-cyan-300">
                   Nard.Dev
                 </span>
               </motion.h1>
@@ -289,7 +289,7 @@ export function About() {
                 variants={fadeUp}
                 className="relative mt-5 inline-block"
               >
-                <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-slate-300 sm:text-base">
+                <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-slate-600 dark:text-slate-300 sm:text-base">
                   Full-Stack Web Developer
                 </h2>
 
@@ -307,7 +307,7 @@ export function About() {
 
               <motion.p
                 variants={fadeUp}
-                className="mt-7 max-w-xl text-sm leading-8 text-slate-400 sm:text-base"
+                className="mt-7 max-w-xl text-sm leading-8 text-slate-600 dark:text-slate-400 sm:text-base"
               >
                 I'm Ferdinard, a passionate Full-Stack Web Developer
                 focused on transforming ideas into beautiful,
@@ -318,7 +318,7 @@ export function About() {
 
               <motion.p
                 variants={fadeUp}
-                className="mt-4 max-w-xl text-sm leading-8 text-slate-400 sm:text-base"
+                className="mt-4 max-w-xl text-sm leading-8 text-slate-600 dark:text-slate-400 sm:text-base"
               >
                 I enjoy solving problems, learning new technologies,
                 and creating digital solutions that make a meaningful
@@ -365,7 +365,7 @@ export function About() {
                         scale: 1.12,
                       }}
                       whileTap={{ scale: 0.9 }}
-                      className="flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/20 bg-[#101d30] text-slate-300 transition-all duration-300 hover:border-cyan-400 hover:bg-cyan-400 hover:text-[#0b1120] hover:shadow-lg hover:shadow-cyan-500/20"
+                      className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition-all duration-300 hover:border-cyan-400 hover:bg-cyan-400 hover:text-[#0b1120] hover:shadow-lg hover:shadow-cyan-500/20 dark:border-cyan-400/20 dark:bg-[#101d30] dark:text-slate-300"
                     >
                       <Icon size={20} />
                     </motion.a>
@@ -376,7 +376,7 @@ export function About() {
               {/* DIVIDER */}
               <motion.div
                 variants={fadeUp}
-                className="my-9 h-px w-full bg-gradient-to-r from-cyan-400/30 via-slate-700 to-transparent"
+                className="my-9 h-px w-full bg-gradient-to-r from-cyan-400/30 via-slate-300 to-transparent dark:via-slate-700"
               />
 
               {/* ANIMATED STATISTICS */}
@@ -453,7 +453,7 @@ export function About() {
                       backfaceVisibility: "hidden",
                       WebkitBackfaceVisibility: "hidden",
                     }}
-                    className="absolute inset-0 overflow-hidden rounded-[2rem] border border-cyan-400/30 bg-[#101d30] p-2 shadow-2xl shadow-cyan-950/30"
+                    className="absolute inset-0 overflow-hidden rounded-[2rem] border border-cyan-400/30 bg-white p-2 shadow-2xl shadow-cyan-950/10 dark:bg-[#101d30] dark:shadow-cyan-950/30"
                   >
                     <div className="relative h-full w-full overflow-hidden rounded-[1.5rem]">
 
@@ -508,9 +508,9 @@ export function About() {
                       backfaceVisibility: "hidden",
                       WebkitBackfaceVisibility: "hidden",
                     }}
-                    className="absolute inset-0 overflow-hidden rounded-[2rem] border border-cyan-400/30 bg-[#101d30] p-2 shadow-2xl shadow-cyan-950/30"
+                    className="absolute inset-0 overflow-hidden rounded-[2rem] border border-cyan-400/30 bg-white p-2 shadow-2xl shadow-cyan-950/10 dark:bg-[#101d30] dark:shadow-cyan-950/30"
                   >
-                    <div className="relative flex h-full flex-col items-center justify-center overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#0b1d32] via-[#102b45] to-[#07111f] px-6 py-6 text-center sm:px-8">
+                    <div className="relative flex h-full flex-col items-center justify-center overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-slate-100 via-white to-slate-200 px-6 py-6 text-center dark:from-[#0b1d32] dark:via-[#102b45] dark:to-[#07111f] sm:px-8">
 
                       {/* ANIMATED BACKGROUND GLOW */}
                       <motion.div
@@ -555,25 +555,25 @@ export function About() {
                             duration: 0.7,
                             type: "spring",
                           }}
-                          className="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-400/10 text-cyan-400 shadow-lg shadow-cyan-500/10 sm:mb-4 sm:h-14 sm:w-14"
+                          className="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-400/10 text-cyan-700 shadow-lg shadow-cyan-500/10 dark:text-cyan-400 sm:mb-4 sm:h-14 sm:w-14"
                         >
                           <Code2 size={26} />
                         </motion.div>
 
-                        <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.28em] text-cyan-400">
+                        <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.28em] text-cyan-700 dark:text-cyan-400">
                           MY TECH JOURNEY
                         </p>
 
-                        <h2 className="text-xl font-extrabold leading-snug text-white sm:text-2xl">
+                        <h2 className="text-xl font-extrabold leading-snug text-slate-900 dark:text-white sm:text-2xl">
                           Every line of code is a step towards{" "}
-                          <span className="text-cyan-400">
+                          <span className="text-cyan-700 dark:text-cyan-400">
                             something greater.
                           </span>
                         </h2>
 
                         <div className="mx-auto my-3.5 h-[2px] w-14 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 sm:my-4" />
 
-                        <p className="text-xs leading-6 text-slate-300 sm:text-sm sm:leading-7">
+                        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300 sm:text-sm sm:leading-7">
                           Technology has taught me that growth comes
                           from curiosity, patience, consistency, and
                           the courage to solve problems. Every
@@ -581,11 +581,11 @@ export function About() {
                           and become better.
                         </p>
 
-                        <p className="mt-3.5 text-xs font-semibold italic text-cyan-400 sm:mt-4 sm:text-sm">
+                        <p className="mt-3.5 text-xs font-semibold italic text-cyan-700 dark:text-cyan-400 sm:mt-4 sm:text-sm">
                           "Learn. Build. Fail. Improve. Repeat."
                         </p>
 
-                        <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400 sm:mt-4 sm:text-xs">
+                        <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400 sm:mt-4 sm:text-xs">
                           NARD.DEV — THE JOURNEY CONTINUES
                         </p>
                       </div>
@@ -604,7 +604,7 @@ export function About() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="absolute -bottom-6 -left-4 z-20 flex items-center gap-3 rounded-2xl border border-cyan-400/20 bg-[#101d30]/95 p-4 shadow-xl shadow-black/30 backdrop-blur-xl sm:-left-8"
+                className="absolute -bottom-6 -left-4 z-20 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-xl shadow-slate-300/30 backdrop-blur-xl dark:border-cyan-400/20 dark:bg-[#101d30]/95 dark:shadow-black/30 sm:-left-8"
               >
                 <span className="relative flex h-3 w-3">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
@@ -612,18 +612,18 @@ export function About() {
                 </span>
 
                 <div>
-                  <p className="text-sm font-bold text-white">
+                  <p className="text-sm font-bold text-slate-900 dark:text-white">
                     Open for projects
                   </p>
 
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Let's build something great
                   </p>
                 </div>
 
                 <ArrowUpRight
                   size={18}
-                  className="text-cyan-400"
+                  className="text-cyan-600 dark:text-cyan-400"
                 />
               </motion.div>
             </motion.div>

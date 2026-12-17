@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import {
   Lightbulb,
@@ -89,7 +88,7 @@ export function WhyChooseMe() {
   return (
     <section
       id="why-me"
-      className="relative isolate overflow-hidden bg-[#050b16] px-6 py-24 text-white lg:px-10"
+      className="relative isolate overflow-hidden bg-slate-50 px-6 py-24 text-slate-900 transition-colors duration-300 dark:bg-[#050b16] dark:text-white lg:px-10"
     >
       {/* BACKGROUND GLOW */}
       <div className="pointer-events-none absolute -left-40 top-20 -z-10 h-96 w-96 rounded-full bg-cyan-500/10 blur-[130px]" />
@@ -97,7 +96,6 @@ export function WhyChooseMe() {
       <div className="pointer-events-none absolute -right-40 top-1/3 -z-10 h-96 w-96 rounded-full bg-blue-600/10 blur-[130px]" />
 
       <div className="mx-auto max-w-7xl">
-
         {/* HEADING */}
         <motion.div
           initial="hidden"
@@ -108,7 +106,7 @@ export function WhyChooseMe() {
         >
           <motion.span
             variants={fadeUp}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300"
+            className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700 dark:border-cyan-400/20 dark:text-cyan-300"
           >
             <Sparkles size={15} />
             My Value Proposition
@@ -116,17 +114,17 @@ export function WhyChooseMe() {
 
           <motion.h2
             variants={fadeUp}
-            className="mt-6 text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl"
+            className="mt-6 text-4xl font-black tracking-tight text-slate-900 transition-colors duration-300 dark:text-white sm:text-5xl lg:text-6xl"
           >
             Why Work
-            <span className="bg-gradient-to-r from-cyan-300 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-600 via-cyan-500 to-blue-600 bg-clip-text text-transparent dark:from-cyan-300 dark:via-cyan-400 dark:to-blue-500">
               {" "}With Me?
             </span>
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
-            className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg"
+            className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 transition-colors duration-300 dark:text-slate-400 sm:text-lg"
           >
             I combine creativity, technical skills, and a passion
             for problem-solving to build digital experiences that
@@ -151,13 +149,12 @@ export function WhyChooseMe() {
                 variants={fadeUp}
                 whileHover={{ y: -9, scale: 1.015 }}
                 transition={{ duration: 0.3 }}
-                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b1729]/80 p-7 shadow-xl transition-all duration-500 hover:border-cyan-400/30 hover:shadow-cyan-500/10"
+                className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-500 hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-500/10 dark:border-white/[0.08] dark:bg-[#0b1729]/80 dark:shadow-xl dark:hover:border-cyan-400/30"
               >
                 {/* HOVER GLOW */}
                 <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-cyan-400/0 blur-[70px] transition-all duration-700 group-hover:bg-cyan-400/10" />
 
                 <div className="relative z-10">
-
                   {/* ICON */}
                   <div className="flex items-center justify-between">
                     <div
@@ -166,22 +163,22 @@ export function WhyChooseMe() {
                       <Icon size={25} />
                     </div>
 
-                    <span className="text-sm font-bold tracking-widest text-slate-600 transition-colors group-hover:text-cyan-400">
+                    <span className="text-sm font-bold tracking-widest text-slate-400 transition-colors group-hover:text-cyan-600 dark:text-slate-600 dark:group-hover:text-cyan-400">
                       {benefit.number}
                     </span>
                   </div>
 
                   {/* CONTENT */}
-                  <h3 className="mt-7 text-xl font-bold text-white transition-colors group-hover:text-cyan-300">
+                  <h3 className="mt-7 text-xl font-bold text-slate-900 transition-colors group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-300">
                     {benefit.title}
                   </h3>
 
-                  <p className="mt-4 text-sm leading-7 text-slate-400">
+                  <p className="mt-4 text-sm leading-7 text-slate-600 transition-colors duration-300 dark:text-slate-400">
                     {benefit.description}
                   </p>
 
                   {/* ANIMATED BORDER */}
-                  <div className="mt-7 h-px w-12 bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-500 group-hover:w-full" />
+                  <div className="mt-7 h-px w-12 bg-gradient-to-r from-cyan-500 to-blue-600 transition-all duration-500 group-hover:w-full dark:from-cyan-400 dark:to-blue-500" />
                 </div>
               </motion.div>
             );
@@ -190,7 +187,7 @@ export function WhyChooseMe() {
       </div>
 
       {/* BOTTOM BORDER */}
-      <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
+      <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent dark:via-cyan-400/40" />
     </section>
   );
 }

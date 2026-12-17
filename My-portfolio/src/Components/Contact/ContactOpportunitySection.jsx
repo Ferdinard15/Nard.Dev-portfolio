@@ -6,7 +6,7 @@ export function ContactOpportunitySection() {
   return (
     <section
       id="opportunities"
-      className="relative isolate overflow-hidden bg-[#050b16] px-5 py-16 text-white sm:px-8 lg:px-12"
+      className="relative isolate overflow-hidden bg-slate-50 px-5 py-16 text-slate-900 transition-colors duration-300 dark:bg-[#050b16] dark:text-white sm:px-8 lg:px-12"
     >
       {/* BACKGROUND GLOW */}
       <motion.div
@@ -19,7 +19,7 @@ export function ContactOpportunitySection() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="pointer-events-none absolute -left-32 top-0 -z-10 h-72 w-72 rounded-full bg-cyan-500/20 blur-[120px]"
+        className="pointer-events-none absolute -left-32 top-0 -z-10 h-72 w-72 rounded-full bg-cyan-500/15 blur-[120px] dark:bg-cyan-500/20"
       />
 
       <motion.div
@@ -32,7 +32,7 @@ export function ContactOpportunitySection() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="pointer-events-none absolute -right-32 bottom-0 -z-10 h-72 w-72 rounded-full bg-blue-600/20 blur-[120px]"
+        className="pointer-events-none absolute -right-32 bottom-0 -z-10 h-72 w-72 rounded-full bg-blue-500/15 blur-[120px] dark:bg-blue-600/20"
       />
 
       <div className="mx-auto max-w-7xl">
@@ -44,10 +44,10 @@ export function ContactOpportunitySection() {
             duration: 0.8,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="group relative overflow-hidden rounded-3xl border border-cyan-400/15 bg-[#0b1729]/80 px-6 py-10 shadow-2xl shadow-black/20 backdrop-blur-xl sm:px-12 sm:py-12"
+          className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white px-6 py-10 shadow-xl shadow-slate-200/60 backdrop-blur-xl transition-colors duration-300 dark:border-cyan-400/15 dark:bg-[#0b1729]/80 dark:shadow-2xl dark:shadow-black/20 sm:px-12 sm:py-12"
         >
           {/* CARD HOVER EFFECT */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cyan-500/[0.06] via-transparent to-blue-500/[0.08] opacity-70 transition-opacity duration-700 group-hover:opacity-100" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cyan-500/[0.04] via-transparent to-blue-500/[0.05] opacity-70 transition-opacity duration-700 group-hover:opacity-100 dark:from-cyan-500/[0.06] dark:to-blue-500/[0.08]" />
 
           {/* DECORATIVE GLOW */}
           <motion.div
@@ -72,15 +72,15 @@ export function ContactOpportunitySection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2, duration: 0.6 }}
-              className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-300"
+              className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-50 px-4 py-2 text-sm font-medium text-cyan-700 transition-colors duration-300 dark:border-cyan-400/20 dark:bg-cyan-400/10 dark:text-cyan-300"
             >
               <Sparkles size={15} />
 
               <span>Open for opportunities</span>
 
               <span className="relative ml-1 flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-400" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-500 opacity-75 dark:bg-cyan-400" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-600 dark:bg-cyan-400" />
               </span>
             </motion.div>
 
@@ -90,10 +90,10 @@ export function ContactOpportunitySection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3, duration: 0.7 }}
-              className="whitespace-nowrap text-2xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl"
+              className="text-2xl font-bold leading-tight tracking-tight text-slate-900 transition-colors duration-300 dark:text-white sm:text-5xl lg:text-6xl"
             >
               Let's work{" "}
-              <span className="bg-gradient-to-r from-cyan-300 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-cyan-600 via-cyan-500 to-blue-600 bg-clip-text text-transparent dark:from-cyan-300 dark:via-cyan-400 dark:to-blue-500">
                 together.
               </span>
             </motion.h2>
@@ -104,7 +104,7 @@ export function ContactOpportunitySection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.45, duration: 0.7 }}
-              className="mt-5 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base sm:leading-8"
+              className="mt-5 max-w-2xl text-sm leading-7 text-slate-600 transition-colors duration-300 dark:text-slate-400 sm:text-base sm:leading-8"
             >
               Have a project, a role, or just an idea? I'm always open to
               the right conversation. Let's connect and create something
@@ -153,7 +153,7 @@ export function ContactOpportunitySection() {
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.8, duration: 0.7 }}
-                className="mt-3 text-xs text-slate-500 sm:text-sm"
+                className="mt-3 text-xs text-slate-500 transition-colors duration-300 dark:text-slate-500 sm:text-sm"
               >
                 Let's build something amazing together.
               </motion.p>
@@ -161,7 +161,7 @@ export function ContactOpportunitySection() {
           </div>
 
           {/* BOTTOM DECORATIVE LINE */}
-          <div className="absolute bottom-0 left-0 h-[2px] w-full bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent" />
+          <div className="absolute bottom-0 left-0 h-[2px] w-full bg-gradient-to-r from-transparent via-cyan-500/60 to-transparent dark:via-cyan-400/60" />
         </motion.div>
       </div>
     </section>

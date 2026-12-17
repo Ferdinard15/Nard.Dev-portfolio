@@ -121,7 +121,7 @@ ${formData.message}`,
   };
 
   return (
-    <section className="py-12 sm:py-16">
+    <section className="bg-slate-50 py-12 transition-colors duration-300 dark:bg-[#050b16] sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
 
@@ -139,12 +139,12 @@ ${formData.message}`,
           >
             {/* HEADING */}
             <motion.div variants={fadeUp} className="mb-9">
-              <h3 className="text-2xl font-bold sm:text-3xl">
+              <h3 className="text-2xl font-bold text-slate-900 transition-colors duration-300 dark:text-white sm:text-3xl">
                 Get in touch
-                <span className="text-cyan-400">.</span>
+                <span className="text-cyan-500 dark:text-cyan-400">.</span>
               </h3>
 
-              <p className="mt-3 max-w-md text-sm leading-7 text-slate-400">
+              <p className="mt-3 max-w-md text-sm leading-7 text-slate-600 dark:text-slate-400">
                 I'm always interested in discussing new projects, creative
                 ideas, and opportunities to be part of your vision.
               </p>
@@ -159,18 +159,18 @@ ${formData.message}`,
                   <motion.div
                     whileHover={{ x: 7, scale: 1.01 }}
                     transition={{ duration: 0.25 }}
-                    className="group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 transition-all duration-300 hover:border-cyan-400/30 hover:bg-cyan-400/[0.06]"
+                    className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-cyan-400/50 hover:bg-cyan-50 dark:border-white/[0.08] dark:bg-white/[0.035] dark:hover:border-cyan-400/30 dark:hover:bg-cyan-400/[0.06]"
                   >
-                    <div className="rounded-xl border border-cyan-400/15 bg-cyan-400/10 p-3 text-cyan-400 transition duration-300 group-hover:rotate-6 group-hover:scale-110">
+                    <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/10 p-3 text-cyan-600 transition duration-300 group-hover:rotate-6 group-hover:scale-110 dark:border-cyan-400/15 dark:bg-cyan-400/10 dark:text-cyan-400">
                       <Icon size={21} />
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-500 dark:text-slate-500">
                         {item.label}
                       </p>
 
-                      <p className="mt-1 break-words text-sm font-semibold text-slate-200">
+                      <p className="mt-1 break-words text-sm font-semibold text-slate-800 dark:text-slate-200">
                         {item.value}
                       </p>
                     </div>
@@ -178,7 +178,7 @@ ${formData.message}`,
                     {item.href && (
                       <ArrowUpRight
                         size={18}
-                        className="text-slate-500 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-cyan-400"
+                        className="text-slate-400 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-cyan-500 dark:text-slate-500 dark:group-hover:text-cyan-400"
                       />
                     )}
                   </motion.div>
@@ -201,14 +201,14 @@ ${formData.message}`,
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="flex w-full items-center justify-between gap-3 rounded-xl border border-dashed border-cyan-400/25 bg-cyan-400/[0.04] px-4 py-3 text-left transition hover:border-cyan-400/60 hover:bg-cyan-400/[0.08]"
+                className="flex w-full items-center justify-between gap-3 rounded-xl border border-dashed border-cyan-500/30 bg-cyan-50 px-4 py-3 text-left transition hover:border-cyan-500/60 hover:bg-cyan-100 dark:border-cyan-400/25 dark:bg-cyan-400/[0.04] dark:hover:border-cyan-400/60 dark:hover:bg-cyan-400/[0.08]"
               >
                 <div className="min-w-0">
                   <p className="text-[11px] uppercase tracking-widest text-slate-500">
                     Prefer email?
                   </p>
 
-                  <p className="mt-1 truncate text-sm font-semibold text-cyan-300">
+                  <p className="mt-1 truncate text-sm font-semibold text-cyan-700 dark:text-cyan-300">
                     {email}
                   </p>
                 </div>
@@ -216,18 +216,18 @@ ${formData.message}`,
                 {copied ? (
                   <Check
                     size={18}
-                    className="shrink-0 text-emerald-400"
+                    className="shrink-0 text-emerald-500 dark:text-emerald-400"
                   />
                 ) : (
                   <Copy
                     size={17}
-                    className="shrink-0 text-slate-400"
+                    className="shrink-0 text-slate-500 dark:text-slate-400"
                   />
                 )}
               </button>
 
               {copied && (
-                <p className="mt-2 text-xs text-emerald-400">
+                <p className="mt-2 text-xs text-emerald-600 dark:text-emerald-400">
                   Email address copied!
                 </p>
               )}
@@ -257,7 +257,7 @@ ${formData.message}`,
                         rotate: 5,
                       }}
                       whileTap={{ scale: 0.94 }}
-                      className="group relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] text-slate-400 transition-all duration-300 hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-cyan-300"
+                      className="group relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white text-slate-500 transition-all duration-300 hover:border-cyan-400/50 hover:bg-cyan-50 hover:text-cyan-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400 dark:hover:border-cyan-400/50 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-300"
                     >
                       <span className="absolute inset-0 scale-0 rounded-xl bg-cyan-400/10 transition-transform duration-300 group-hover:scale-100" />
 
@@ -294,11 +294,11 @@ ${formData.message}`,
             <div className="absolute -inset-1 rounded-3xl bg-gradient-to-br from-cyan-400/20 via-blue-500/10 to-transparent blur-xl" />
 
             {/* FORM CONTAINER */}
-            <div className="relative rounded-3xl border border-white/10 bg-[#0a1424]/90 p-6 shadow-2xl backdrop-blur-2xl sm:p-9">
+            <div className="relative rounded-3xl border border-slate-200 bg-white/95 p-6 shadow-xl shadow-slate-100/ backdrop-blur-2xl transition-colors duration-300 dark:border-white/10 dark:bg-[#0a1424]/90 dark:shadow-2xl sm:p-9">
 
               {/* FORM HEADING */}
               <div className="mb-8">
-                <div className="mb-3 flex items-center gap-2 text-cyan-400">
+                <div className="mb-3 flex items-center gap-2 text-cyan-600 dark:text-cyan-400">
                   <Send size={17} />
 
                   <span className="text-xs font-bold uppercase tracking-widest">
@@ -306,11 +306,11 @@ ${formData.message}`,
                   </span>
                 </div>
 
-                <h3 className="text-2xl font-bold">
+                <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
                   Let's talk about it.
                 </h3>
 
-                <p className="mt-2 text-sm text-slate-400">
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
                   Fill in the details below and let's start a conversation.
                 </p>
               </div>
@@ -324,7 +324,7 @@ ${formData.message}`,
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="mb-2 block text-xs font-semibold text-slate-300"
+                      className="mb-2 block text-xs font-semibold text-slate-700 dark:text-slate-300"
                     >
                       Your Name
                     </label>
@@ -337,14 +337,14 @@ ${formData.message}`,
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="John Doe"
-                      className="w-full rounded-xl border border-white/10 bg-[#050b16]/80 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/10"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/10 dark:border-white/10 dark:bg-[#050b16]/80 dark:text-white dark:placeholder:text-slate-600 dark:focus:border-cyan-400/60 dark:focus:ring-cyan-400/10"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="mb-2 block text-xs font-semibold text-slate-300"
+                      className="mb-2 block text-xs font-semibold text-slate-700 dark:text-slate-300"
                     >
                       Email Address
                     </label>
@@ -357,7 +357,7 @@ ${formData.message}`,
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="john@example.com"
-                      className="w-full rounded-xl border border-white/10 bg-[#050b16]/80 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/10"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/10 dark:border-white/10 dark:bg-[#050b16]/80 dark:text-white dark:placeholder:text-slate-600 dark:focus:border-cyan-400/60 dark:focus:ring-cyan-400/10"
                     />
                   </div>
                 </div>
@@ -366,7 +366,7 @@ ${formData.message}`,
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="mb-2 block text-xs font-semibold text-slate-300"
+                    className="mb-2 block text-xs font-semibold text-slate-700 dark:text-slate-300"
                   >
                     Subject
                   </label>
@@ -379,7 +379,7 @@ ${formData.message}`,
                     value={formData.subject}
                     onChange={handleChange}
                     placeholder="What would you like to discuss?"
-                    className="w-full rounded-xl border border-white/10 bg-[#050b16]/80 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/10"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/10 dark:border-white/10 dark:bg-[#050b16]/80 dark:text-white dark:placeholder:text-slate-600 dark:focus:border-cyan-400/60 dark:focus:ring-cyan-400/10"
                   />
                 </div>
 
@@ -387,7 +387,7 @@ ${formData.message}`,
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="mb-2 block text-xs font-semibold text-slate-300"
+                    className="mb-2 block text-xs font-semibold text-slate-700 dark:text-slate-300"
                   >
                     Your Message
                   </label>
@@ -400,7 +400,7 @@ ${formData.message}`,
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell me about your project, idea, or opportunity..."
-                    className="w-full resize-none rounded-xl border border-white/10 bg-[#050b16]/80 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/10"
+                    className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/10 dark:border-white/10 dark:bg-[#050b16]/80 dark:text-white dark:placeholder:text-slate-600 dark:focus:border-cyan-400/60 dark:focus:ring-cyan-400/10"
                   />
                 </div>
 
@@ -412,19 +412,19 @@ ${formData.message}`,
                     checked={agreedToPolicy}
                     onChange={(e) => setAgreedToPolicy(e.target.checked)}
                     required
-                    className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-cyan-400"
+                    className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-cyan-500"
                   />
 
                   <label
                     htmlFor="agree-policy"
-                    className="text-xs leading-6 text-slate-400"
+                    className="text-xs leading-6 text-slate-600 dark:text-slate-400"
                   >
                     I agree to the{" "}
                     <a
                       href="/privacy-policy"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-cyan-400 transition hover:text-cyan-300 hover:underline"
+                      className="font-semibold text-cyan-700 transition hover:text-cyan-600 hover:underline dark:text-cyan-400 dark:hover:text-cyan-300"
                     >
                       Privacy Policy
                     </a>{" "}
@@ -433,7 +433,7 @@ ${formData.message}`,
                       href="/terms-of-service"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-cyan-400 transition hover:text-cyan-300 hover:underline"
+                      className="font-semibold text-cyan-700 transition hover:text-cyan-600 hover:underline dark:text-cyan-400 dark:hover:text-cyan-300"
                     >
                       Terms of Service
                     </a>

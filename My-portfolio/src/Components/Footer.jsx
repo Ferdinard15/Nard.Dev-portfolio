@@ -83,7 +83,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative isolate overflow-hidden bg-[#050b16] text-white">
+    <footer className="relative isolate overflow-hidden bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-[#050b16] dark:text-white">
 
       {/* BACKGROUND EFFECTS */}
       <div className="pointer-events-none absolute -left-40 top-0 -z-10 h-96 w-96 rounded-full bg-cyan-500/10 blur-[130px]" />
@@ -113,21 +113,23 @@ export function Footer() {
                 <Code2 size={25} />
               </div>
 
-              <span className="text-2xl font-black tracking-tight">
+              <span className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
                 Nard
-                <span className="text-cyan-400">.Dev</span>
+                <span className="text-cyan-600 dark:text-cyan-400">
+                  .Dev
+                </span>
               </span>
 
             </a>
 
-            <p className="mt-6 max-w-sm text-sm leading-8 text-slate-400">
+            <p className="mt-6 max-w-sm text-sm leading-8 text-slate-600 dark:text-slate-400">
               I'm Ferdinard, a passionate full-stack developer focused on
               creating modern, responsive, and user-friendly digital
               experiences.
             </p>
 
             {/* AVAILABILITY */}
-            <div className="mt-7 inline-flex items-center gap-3 rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-4 py-2.5">
+            <div className="mt-7 inline-flex items-center gap-3 rounded-full border border-emerald-500/20 bg-emerald-500/[0.06] px-4 py-2.5">
 
               <motion.span
                 animate={{
@@ -141,7 +143,7 @@ export function Footer() {
                 className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]"
               />
 
-              <span className="text-xs font-medium text-emerald-300">
+              <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300">
                 Open to opportunities
               </span>
 
@@ -167,7 +169,7 @@ export function Footer() {
                     title={social.name}
                     whileHover={{ y: -5, scale: 1.08 }}
                     whileTap={{ scale: 0.92 }}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-slate-400 transition-all duration-300 hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-cyan-300"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition-all duration-300 hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-cyan-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400 dark:hover:text-cyan-300"
                   >
                     <Icon size={18} />
                   </motion.a>
@@ -180,7 +182,7 @@ export function Footer() {
           {/* QUICK LINKS */}
           <motion.div variants={fadeUp}>
 
-            <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-white">
+            <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-slate-900 dark:text-white">
               Quick Links
             </h3>
 
@@ -189,7 +191,7 @@ export function Footer() {
               {quickLinks.map((link) => {
                 const linkContent = (
                   <>
-                    <span className="h-1 w-1 rounded-full bg-cyan-400 opacity-0 transition-opacity group-hover:opacity-100" />
+                    <span className="h-1 w-1 rounded-full bg-cyan-500 opacity-0 transition-opacity group-hover:opacity-100" />
 
                     {link.name}
 
@@ -201,7 +203,7 @@ export function Footer() {
                 );
 
                 const linkClass =
-                  "group flex w-fit items-center gap-2 text-sm text-slate-400 transition-all duration-300 hover:translate-x-2 hover:text-cyan-300";
+                  "group flex w-fit items-center gap-2 text-sm text-slate-600 transition-all duration-300 hover:translate-x-2 hover:text-cyan-700 dark:text-slate-400 dark:hover:text-cyan-300";
 
                 return link.to ? (
                   <Link
@@ -228,7 +230,7 @@ export function Footer() {
           {/* CONTACT COLUMN */}
           <motion.div variants={fadeUp}>
 
-            <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-white">
+            <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-slate-900 dark:text-white">
               Contact
             </h3>
 
@@ -237,14 +239,16 @@ export function Footer() {
               {/* EMAIL */}
               <a
                 href="mailto:Ferdinardemeneka71@gmail.com"
-                className="group flex items-center gap-3 text-sm text-slate-400 transition-colors duration-300 hover:text-cyan-300"
+                className="group flex items-center gap-3 text-sm text-slate-600 transition-colors duration-300 hover:text-cyan-700 dark:text-slate-400 dark:hover:text-cyan-300"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-cyan-400 transition-all duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/10">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-cyan-600 transition-all duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/10 dark:border-white/10 dark:bg-white/[0.03] dark:text-cyan-400">
                   <Mail size={18} />
                 </div>
 
                 <div className="min-w-0">
-                  <p className="text-xs text-slate-500">Email</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-500">
+                    Email
+                  </p>
                   <p className="break-all font-medium">
                     Ferdinardemeneka71@gmail.com
                   </p>
@@ -254,14 +258,16 @@ export function Footer() {
               {/* PHONE */}
               <a
                 href="tel:+2347063392871"
-                className="group flex items-center gap-3 text-sm text-slate-400 transition-colors duration-300 hover:text-cyan-300"
+                className="group flex items-center gap-3 text-sm text-slate-600 transition-colors duration-300 hover:text-cyan-700 dark:text-slate-400 dark:hover:text-cyan-300"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-cyan-400 transition-all duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/10">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-cyan-600 transition-all duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/10 dark:border-white/10 dark:bg-white/[0.03] dark:text-cyan-400">
                   <Phone size={18} />
                 </div>
 
                 <div>
-                  <p className="text-xs text-slate-500">Phone</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-500">
+                    Phone
+                  </p>
                   <p className="font-medium">+234 706 339 2871</p>
                 </div>
               </a>
@@ -271,14 +277,16 @@ export function Footer() {
                 href="https://wa.me/2347063392871"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3 text-sm text-slate-400 transition-colors duration-300 hover:text-cyan-300"
+                className="group flex items-center gap-3 text-sm text-slate-600 transition-colors duration-300 hover:text-cyan-700 dark:text-slate-400 dark:hover:text-cyan-300"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-cyan-400 transition-all duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/10">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-cyan-600 transition-all duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/10 dark:border-white/10 dark:bg-white/[0.03] dark:text-cyan-400">
                   <FaWhatsapp size={19} />
                 </div>
 
                 <div>
-                  <p className="text-xs text-slate-500">WhatsApp</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-500">
+                    WhatsApp
+                  </p>
                   <p className="font-medium">Chat with me</p>
                 </div>
               </a>
@@ -288,9 +296,9 @@ export function Footer() {
                 href="https://www.google.com/maps/search/?api=1&query=Enugu%2C%20Nigeria"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3 text-sm text-slate-400 transition-colors duration-300 hover:text-cyan-300"
+                className="group flex items-center gap-3 text-sm text-slate-600 transition-colors duration-300 hover:text-cyan-700 dark:text-slate-400 dark:hover:text-cyan-300"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-cyan-400 transition-all duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/10">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-cyan-600 transition-all duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/10 dark:border-white/10 dark:bg-white/[0.03] dark:text-cyan-400">
                   <MapPin
                     size={18}
                     className="transition-transform duration-300 group-hover:scale-110"
@@ -298,7 +306,7 @@ export function Footer() {
                 </div>
 
                 <div>
-                  <p className="text-xs text-slate-500 transition-colors duration-300 group-hover:text-cyan-400">
+                  <p className="text-xs text-slate-500 transition-colors duration-300 group-hover:text-cyan-600 dark:text-slate-500 dark:group-hover:text-cyan-400">
                     Location
                   </p>
                   <p className="font-medium">Enugu, Nigeria</p>
@@ -311,11 +319,11 @@ export function Footer() {
           {/* LET'S CONNECT COLUMN */}
           <motion.div variants={fadeUp}>
 
-            <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-white">
+            <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-slate-900 dark:text-white">
               Let's Connect
             </h3>
 
-            <p className="mt-7 text-sm leading-7 text-slate-400">
+            <p className="mt-7 text-sm leading-7 text-slate-600 dark:text-slate-400">
               Have a project, an idea, or an opportunity? I'd love to hear from
               you.
             </p>
@@ -336,7 +344,7 @@ export function Footer() {
             </MotionLink>
 
             <div className="mt-8 flex items-center gap-2 text-xs text-slate-500">
-              <Globe size={15} className="text-cyan-400" />
+              <Globe size={15} className="text-cyan-600 dark:text-cyan-400" />
               Building for the digital world
             </div>
 
@@ -345,14 +353,14 @@ export function Footer() {
         </motion.div>
 
         {/* FOOTER DIVIDER */}
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-slate-300 to-transparent dark:via-white/10" />
 
         {/* BOTTOM FOOTER */}
         <div className="flex flex-col items-center justify-between gap-6 py-8 text-center sm:flex-row sm:text-left">
 
           <p className="text-xs text-slate-500">
             © {currentYear}{" "}
-            <span className="font-semibold text-slate-300">
+            <span className="font-semibold text-slate-700 dark:text-slate-300">
               Ferdinard.
             </span>{" "}
             All rights reserved.
@@ -360,9 +368,9 @@ export function Footer() {
 
           <p className="flex items-center gap-1.5 text-xs text-slate-500">
             Designed & Developed with
-            <Heart size={13} className="fill-cyan-400 text-cyan-400" />
+            <Heart size={13} className="fill-cyan-500 text-cyan-500" />
             by
-            <span className="font-semibold text-cyan-300">
+            <span className="font-semibold text-cyan-700 dark:text-cyan-300">
               Ferdinard
             </span>
           </p>

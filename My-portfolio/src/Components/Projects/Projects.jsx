@@ -56,6 +56,22 @@ const technologies = [
   "Express",
 ];
 
+// FADE UP ANIMATION
+const fadeUp = {
+  hidden: {
+    opacity: 0,
+    y: 25,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut",
+    },
+  },
+};
+
 // ANIMATED NUMBER
 function AnimatedNumber({ value, suffix = "+" }) {
   const ref = useRef(null);
@@ -82,10 +98,6 @@ function AnimatedNumber({ value, suffix = "+" }) {
     return controls.stop;
   }, [isInView, motionValue, value]);
 
-  useEffect(() => {
-    document.title = "Projects | Nard.Dev";
-  }, []);
-
   return (
     <span ref={ref}>
       <motion.span>{rounded}</motion.span>
@@ -96,6 +108,10 @@ function AnimatedNumber({ value, suffix = "+" }) {
 
 // PROJECTS HERO
 export function Projects() {
+  useEffect(() => {
+    document.title = "Projects | Nard.Dev";
+  }, []);
+
   // Update these numbers to match your actual projects.
   const totalProjects = 4;
   const liveProjects = 0;
@@ -104,21 +120,21 @@ export function Projects() {
     <>
       <section
         id="projects-hero"
-        className="relative isolate overflow-hidden bg-[#050b16] px-6 pb-24 pt-36 text-white lg:px-10"
+        className="relative isolate overflow-hidden bg-slate-50 px-6 pb-24 pt-36 text-slate-900 transition-colors duration-300 dark:bg-[#050b16] dark:text-white lg:px-10"
       >
         {/* BACKGROUND GRID */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-20 opacity-[0.16]
-          bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)]
+          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07] dark:opacity-[0.05]
+          bg-[linear-gradient(to_right,#94a3b8_1px,transparent_1px),linear-gradient(to_bottom,#94a3b8_1px,transparent_1px)]
           bg-[size:4rem_4rem]
           [mask-image:radial-gradient(ellipse_80%_70%_at_50%_35%,#000_45%,transparent_100%)]"
         />
 
         {/* AMBIENT GLOW */}
-        <div className="pointer-events-none absolute -top-40 left-1/3 -z-10 h-[450px] w-[650px] rounded-full bg-cyan-500/15 blur-[150px]" />
+        <div className="pointer-events-none absolute -top-40 left-1/3 -z-10 h-[450px] w-[650px] rounded-full bg-cyan-500/10 blur-[150px] dark:bg-cyan-500/15" />
 
-        <div className="pointer-events-none absolute -bottom-40 right-0 -z-10 h-[400px] w-[400px] rounded-full bg-blue-600/15 blur-[140px]" />
+        <div className="pointer-events-none absolute -bottom-40 right-0 -z-10 h-[400px] w-[400px] rounded-full bg-blue-500/10 blur-[140px] dark:bg-blue-600/15" />
 
         <div className="relative mx-auto max-w-7xl">
           <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr]">
@@ -137,25 +153,25 @@ export function Projects() {
               {/* BADGE */}
               <motion.div
                 variants={fadeUp}
-                className="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2"
+                className="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/5 px-4 py-2 dark:border-cyan-400/20 dark:bg-cyan-400/10"
               >
-                <Sparkles size={14} className="text-cyan-400" />
+                <Sparkles size={14} className="text-cyan-600 dark:text-cyan-400" />
 
-                <span className="text-xs font-semibold tracking-[0.18em] text-cyan-300">
+                <span className="text-xs font-semibold tracking-[0.18em] text-cyan-700 dark:text-cyan-300">
                   MY CREATIVE WORKSPACE
                 </span>
               </motion.div>
 
               {/* HEADING */}
               <motion.div variants={fadeUp}>
-                <p className="mb-3 text-sm font-medium text-slate-400 sm:text-base">
+                <p className="mb-3 text-sm font-medium text-slate-600 dark:text-slate-400 sm:text-base">
                   Ideas transformed into digital experiences.
                 </p>
 
-                <h1 className="max-w-3xl text-5xl font-black leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
+                <h1 className="max-w-3xl text-5xl font-black leading-[1.08] tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-7xl">
                   Projects that
 
-                  <span className="block bg-gradient-to-r from-cyan-300 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                  <span className="block bg-gradient-to-r from-cyan-500 via-cyan-600 to-blue-600 bg-clip-text text-transparent dark:from-cyan-300 dark:via-cyan-400 dark:to-blue-500">
                     make an impact.
                   </span>
                 </h1>
@@ -164,7 +180,7 @@ export function Projects() {
               {/* DESCRIPTION */}
               <motion.p
                 variants={fadeUp}
-                className="mt-7 max-w-xl text-base leading-8 text-slate-400 sm:text-lg"
+                className="mt-7 max-w-xl text-base leading-8 text-slate-600 dark:text-slate-400 sm:text-lg"
               >
                 A collection of ideas, experiments, and solutions brought
                 to life through thoughtful design and modern development.
@@ -188,7 +204,7 @@ export function Projects() {
                       borderColor: "rgba(34,211,238,0.7)",
                       backgroundColor: "rgba(34,211,238,0.12)",
                     }}
-                    className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-medium text-slate-300 transition"
+                    className="rounded-lg border border-slate-200 bg-white/70 px-3 py-2 text-xs font-medium text-slate-700 transition dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
                   >
                     {tech}
                   </motion.span>
@@ -215,12 +231,12 @@ export function Projects() {
                   />
                 </motion.a>
 
-                {/* LET'S COLLABORATE - UPDATED LINK */}
+                {/* LET'S COLLABORATE */}
                 <MotionLink
                   to="/contact"
                   whileHover={{ scale: 1.04, y: -3 }}
                   whileTap={{ scale: 0.96 }}
-                  className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-7 py-3.5 font-semibold text-white transition hover:border-cyan-400/50 hover:text-cyan-300"
+                  className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white/70 px-7 py-3.5 font-semibold text-slate-800 transition hover:border-cyan-500/50 hover:text-cyan-700 dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:border-cyan-400/50 dark:hover:text-cyan-300"
                 >
                   Let's Collaborate
 
@@ -237,7 +253,7 @@ export function Projects() {
               className="relative mx-auto w-full max-w-lg"
             >
               {/* GLOW */}
-              <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-tr from-cyan-500/20 via-blue-500/10 to-transparent blur-3xl" />
+              <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-tr from-cyan-500/15 via-blue-500/10 to-transparent blur-3xl" />
 
               <motion.div
                 animate={{ y: [0, -8, 0] }}
@@ -246,28 +262,28 @@ export function Projects() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0a1628]/90 p-6 shadow-2xl backdrop-blur-2xl sm:p-8"
+                className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white/90 p-6 shadow-2xl shadow-slate-300/30 backdrop-blur-2xl transition-colors duration-300 dark:border-white/10 dark:bg-[#0a1628]/90 dark:shadow-black/20 sm:p-8"
               >
                 {/* DASHBOARD HEADER */}
-                <div className="flex items-center justify-between border-b border-white/10 pb-5">
+                <div className="flex items-center justify-between border-b border-slate-200 pb-5 dark:border-white/10">
                   <div className="flex items-center gap-3">
-                    <div className="rounded-xl bg-cyan-400/10 p-2.5 text-cyan-400">
+                    <div className="rounded-xl bg-cyan-500/10 p-2.5 text-cyan-700 dark:text-cyan-400">
                       <Terminal size={21} />
                     </div>
 
                     <div>
-                      <p className="text-sm font-bold text-white">
+                      <p className="text-sm font-bold text-slate-900 dark:text-white">
                         Project Overview
                       </p>
 
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-500 dark:text-slate-500">
                         Nard.Dev / Portfolio
                       </p>
                     </div>
                   </div>
 
-                  <span className="flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-[10px] font-semibold text-emerald-300">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                  <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-[10px] font-semibold text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500 dark:bg-emerald-400" />
                     ACTIVE
                   </span>
                 </div>
@@ -282,54 +298,54 @@ export function Projects() {
                     </p>
 
                     <div className="mt-3 flex items-end gap-2">
-                      <h2 className="text-5xl font-black tracking-tight text-white sm:text-6xl">
+                      <h2 className="text-5xl font-black tracking-tight text-slate-900 dark:text-white sm:text-6xl">
                         <AnimatedNumber value={totalProjects} />
                       </h2>
 
-                      <div className="mb-2 flex items-center gap-1 rounded-lg bg-emerald-400/10 px-2 py-1.5 text-xs font-semibold text-emerald-300">
+                      <div className="mb-2 flex items-center gap-1 rounded-lg bg-emerald-500/10 px-2 py-1.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300">
                         <CheckCircle2 size={13} />
                         Built
                       </div>
                     </div>
 
-                    <p className="mt-2 text-xs leading-5 text-slate-400">
+                    <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
                       Successfully completed projects.
                     </p>
                   </div>
 
                   {/* LIVE PROJECTS */}
-                  <div className="min-w-0 border-t border-white/10 pt-5 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+                  <div className="min-w-0 border-t border-slate-200 pt-5 dark:border-white/10 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
                     <p className="text-xs font-medium uppercase tracking-[0.15em] text-slate-500">
                       Live Projects
                     </p>
 
                     <div className="mt-3 flex items-end gap-2">
-                      <h2 className="text-5xl font-black tracking-tight text-white sm:text-6xl">
+                      <h2 className="text-5xl font-black tracking-tight text-slate-900 dark:text-white sm:text-6xl">
                         <AnimatedNumber
                           value={liveProjects}
                           suffix=""
                         />
                       </h2>
 
-                      <div className="mb-2 flex items-center gap-1.5 rounded-lg bg-emerald-400/10 px-2 py-1.5 text-xs font-semibold text-emerald-300">
-                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                      <div className="mb-2 flex items-center gap-1.5 rounded-lg bg-emerald-500/10 px-2 py-1.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300">
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500 dark:bg-emerald-400" />
                         Live
                       </div>
                     </div>
 
-                    <p className="mt-2 text-xs leading-5 text-slate-400">
+                    <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
                       Currently deployed and accessible online.
                     </p>
                   </div>
                 </div>
 
                 {/* DIVIDER */}
-                <div className="h-px bg-white/10" />
+                <div className="h-px bg-slate-200 dark:bg-white/10" />
 
                 {/* PROJECT CATEGORIES */}
                 <div className="py-7">
                   <div className="mb-5 flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-white">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                       What I build
                     </h3>
 
@@ -351,12 +367,12 @@ export function Projects() {
                           whileHover={{ x: 6 }}
                           className="group flex items-center gap-4"
                         >
-                          <div className="rounded-xl border border-cyan-400/10 bg-cyan-400/[0.07] p-3 text-cyan-400 transition group-hover:border-cyan-400/40 group-hover:bg-cyan-400/15">
+                          <div className="rounded-xl border border-cyan-500/10 bg-cyan-500/[0.07] p-3 text-cyan-700 transition group-hover:border-cyan-500/40 group-hover:bg-cyan-500/15 dark:border-cyan-400/10 dark:text-cyan-400 dark:group-hover:border-cyan-400/40">
                             <Icon size={20} />
                           </div>
 
                           <div className="flex-1">
-                            <p className="text-sm font-semibold text-slate-200">
+                            <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
                               {project.label}
                             </p>
 
@@ -367,7 +383,7 @@ export function Projects() {
 
                           <ArrowUpRight
                             size={16}
-                            className="text-slate-600 transition group-hover:text-cyan-400"
+                            className="text-slate-400 transition group-hover:text-cyan-600 dark:text-slate-600 dark:group-hover:text-cyan-400"
                           />
                         </motion.div>
                       );
@@ -376,11 +392,11 @@ export function Projects() {
                 </div>
 
                 {/* TECH STACK FOOTER */}
-                <div className="rounded-2xl border border-white/10 bg-[#050b16]/80 p-4">
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-[#050b16]/80">
                   <div className="mb-3 flex items-center gap-2">
-                    <Zap size={15} className="text-amber-400" />
+                    <Zap size={15} className="text-amber-500 dark:text-amber-400" />
 
-                    <span className="text-xs font-bold text-slate-300">
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
                       DEVELOPMENT APPROACH
                     </span>
                   </div>
@@ -394,7 +410,7 @@ export function Projects() {
                     ].map((item) => (
                       <span
                         key={item}
-                        className="rounded-md bg-white/[0.05] px-2.5 py-1.5 text-[10px] font-medium text-slate-400"
+                        className="rounded-md bg-white px-2.5 py-1.5 text-[10px] font-medium text-slate-600 dark:bg-white/[0.05] dark:text-slate-400"
                       >
                         {item}
                       </span>
@@ -411,9 +427,9 @@ export function Projects() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="absolute -bottom-7 -left-4 hidden items-center gap-3 rounded-xl border border-cyan-400/20 bg-[#0b1a2c] px-4 py-3 shadow-xl sm:flex"
+                className="absolute -bottom-7 -left-4 hidden items-center gap-3 rounded-xl border border-cyan-500/20 bg-white px-4 py-3 shadow-xl shadow-slate-300/30 dark:border-cyan-400/20 dark:bg-[#0b1a2c] dark:shadow-black/20 sm:flex"
               >
-                <div className="rounded-lg bg-cyan-400/10 p-2 text-cyan-400">
+                <div className="rounded-lg bg-cyan-500/10 p-2 text-cyan-700 dark:text-cyan-400">
                   <Code2 size={19} />
                 </div>
 
@@ -422,7 +438,7 @@ export function Projects() {
                     BUILT WITH PURPOSE
                   </p>
 
-                  <p className="text-xs font-bold text-white">
+                  <p className="text-xs font-bold text-slate-900 dark:text-white">
                     Designed to make a difference
                   </p>
                 </div>
@@ -438,15 +454,15 @@ export function Projects() {
               duration: 1.8,
               repeat: Infinity,
             }}
-            className="mx-auto mt-20 flex w-fit flex-col items-center gap-2 text-xs text-slate-500 transition hover:text-cyan-400"
+            className="mx-auto mt-20 flex w-fit flex-col items-center gap-2 text-xs text-slate-500 transition hover:text-cyan-600 dark:hover:text-cyan-400"
           >
             Explore my work
-            <ArrowDown size={17} className="text-cyan-400" />
+            <ArrowDown size={17} className="text-cyan-600 dark:text-cyan-400" />
           </motion.a>
         </div>
 
         {/* BOTTOM ACCENT */}
-        <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
+        <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent dark:via-cyan-400/40" />
       </section>
 
       <ProjectSection />
@@ -454,19 +470,3 @@ export function Projects() {
     </>
   );
 }
-
-// FADE UP ANIMATION
-const fadeUp = {
-  hidden: {
-    opacity: 0,
-    y: 25,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.7,
-      ease: "easeOut",
-    },
-  },
-};

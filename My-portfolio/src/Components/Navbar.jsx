@@ -1,7 +1,9 @@
+
 import { useState } from "react";
 import { Link, useLocation } from "react-router";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Download } from "lucide-react"; // Changed ArrowUpRight to Download for clarity
+import { Menu, X, Download } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
 const navLinks = [
   { name: "Home", to: "/" },
@@ -27,7 +29,7 @@ export function Navbar() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-[#0b1120]/90 backdrop-blur-xl">
+    <nav className="fixed top-0 left-0 z-50 w-full border-b border-slate-200 bg-white/90 backdrop-blur-xl transition-colors duration-300 dark:border-white/10 dark:bg-[#0b1120]/90">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
 
         {/* Logo */}
@@ -35,9 +37,9 @@ export function Navbar() {
           <Link
             to="/"
             onClick={() => setMenuOpen(false)}
-            className="text-2xl font-extrabold tracking-tight text-white"
+            className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white"
           >
-            Nard<span className="text-cyan-400">.Dev</span>
+            Nard<span className="text-cyan-500 dark:text-cyan-400">.Dev</span>
           </Link>
         </motion.div>
 
@@ -52,8 +54,8 @@ export function Navbar() {
                 to={link.to}
                 className={`relative py-2 text-sm font-medium transition-colors duration-300 ${
                   isActive
-                    ? "text-cyan-400"
-                    : "text-slate-300 hover:text-white"
+                    ? "text-cyan-600 dark:text-cyan-400"
+                    : "text-slate-600 hover:text-cyan-600 dark:text-slate-300 dark:hover:text-white"
                 }`}
               >
                 {link.name}
@@ -61,7 +63,7 @@ export function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="activeUnderline"
-                    className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-cyan-400"
+                    className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-cyan-500 dark:bg-cyan-400"
                     transition={{
                       type: "spring",
                       stiffness: 380,
@@ -74,33 +76,38 @@ export function Navbar() {
           })}
         </div>
 
-        {/* Desktop Download CV Button */}
-        <motion.div
-          whileHover={{ scale: 1.05, y: -2 }}
-          whileTap={{ scale: 0.95 }}
-          className="hidden md:flex"
-        >
-          <a
-            href="/cv.pdf"
-            download="Nard_Dev_CV.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-full bg-cyan-400 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"
-          >
-            Download CV
-            <Download size={17} />
-          </a>
-        </motion.div>
+        {/* Desktop Actions */}
+        <div className="hidden items-center gap-4 md:flex">
+          <ThemeToggle />
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="text-white md:hidden"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-        >
-          {menuOpen ? <X size={27} /> : <Menu size={27} />}
-        </button>
+          <motion.div
+            whileHover={{ scale: 1.05, y: -2 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <a
+              href="/cv.pdf"
+              download="Nard_Dev_CV.pdf"
+              className="flex items-center gap-2 rounded-full bg-cyan-500 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-400"
+            >
+              Download CV
+              <Download size={17} />
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Mobile Actions */}
+        <div className="flex items-center gap-3 md:hidden">
+          <ThemeToggle />
+
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="text-slate-800 dark:text-white"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X size={27} /> : <Menu size={27} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Navigation */}
@@ -111,10 +118,9 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="overflow-hidden border-t border-white/10 bg-[#0b1120] md:hidden"
+            className="overflow-hidden border-t border-slate-200 bg-white dark:border-white/10 dark:bg-[#0b1120] md:hidden"
           >
             <div className="flex flex-col gap-2 px-6 py-5">
-
               {navLinks.map((link, index) => {
                 const isActive = isActiveLink(link.to);
 
@@ -130,8 +136,8 @@ export function Navbar() {
                       onClick={() => setMenuOpen(false)}
                       className={`block rounded-lg border px-4 py-3 text-sm font-medium transition ${
                         isActive
-                          ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-400"
-                          : "border-transparent text-slate-300 hover:bg-white/5 hover:text-white"
+                          ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:border-cyan-400/30 dark:text-cyan-400"
+                          : "border-transparent text-slate-600 hover:bg-slate-100 hover:text-cyan-600 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white"
                       }`}
                     >
                       {link.name}
@@ -140,14 +146,12 @@ export function Navbar() {
                 );
               })}
 
-              {/* Mobile Download CV Button */}
+              {/* Mobile Download CV */}
               <a
                 href="/cv.pdf"
                 download="Nard_Dev_CV.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
-                className="mt-3 flex items-center justify-center gap-2 rounded-full bg-cyan-400 px-5 py-3 font-bold text-slate-950 transition hover:bg-cyan-300"
+                className="mt-3 flex items-center justify-center gap-2 rounded-full bg-cyan-500 px-5 py-3 font-bold text-slate-950 transition hover:bg-cyan-400"
               >
                 Download CV
                 <Download size={18} />

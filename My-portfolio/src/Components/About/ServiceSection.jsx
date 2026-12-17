@@ -32,7 +32,7 @@ const services = [
       "Performance and accessibility",
     ],
     accent: "from-cyan-400/20 to-blue-500/5",
-    iconColor: "text-cyan-400",
+    iconColor: "text-cyan-600 dark:text-cyan-400",
   },
   {
     number: "02",
@@ -55,7 +55,7 @@ const services = [
       "Server-side application logic",
     ],
     accent: "from-blue-400/20 to-indigo-500/5",
-    iconColor: "text-blue-400",
+    iconColor: "text-blue-600 dark:text-blue-400",
   },
   {
     number: "03",
@@ -78,7 +78,7 @@ const services = [
       "Technical planning and solutions",
     ],
     accent: "from-indigo-400/20 to-cyan-500/5",
-    iconColor: "text-cyan-300",
+    iconColor: "text-cyan-600 dark:text-cyan-300",
   },
 ];
 
@@ -110,12 +110,12 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="relative isolate overflow-hidden bg-[#050b16] px-5 py-24 text-white sm:px-8 lg:px-12"
+      className="relative isolate overflow-hidden bg-slate-50 px-5 py-24 text-slate-900 transition-colors duration-300 dark:bg-[#050b16] dark:text-white sm:px-8 lg:px-12"
     >
       {/* BACKGROUND GLOW */}
-      <div className="pointer-events-none absolute -left-40 top-20 -z-10 h-80 w-80 rounded-full bg-cyan-500/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-40 top-20 -z-10 h-80 w-80 rounded-full bg-cyan-500/[0.07] blur-[120px] dark:bg-cyan-500/10" />
 
-      <div className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-80 w-80 rounded-full bg-blue-600/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-80 w-80 rounded-full bg-blue-600/[0.07] blur-[120px] dark:bg-blue-600/10" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
 
@@ -127,19 +127,19 @@ export function ServicesSection() {
           transition={{ duration: 0.7 }}
           className="mx-auto mb-16 max-w-3xl text-center"
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-300">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-700 transition-colors duration-300 dark:border-cyan-400/20 dark:bg-cyan-400/10 dark:text-cyan-300">
             <Sparkles size={15} />
             What I Do
           </div>
 
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 transition-colors duration-300 dark:text-white sm:text-4xl lg:text-5xl">
             Turning Ideas Into{" "}
-            <span className="bg-gradient-to-r from-cyan-300 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-600 via-cyan-500 to-blue-600 bg-clip-text text-transparent dark:from-cyan-300 dark:via-cyan-400 dark:to-blue-500">
               Digital Solutions
             </span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 transition-colors duration-300 dark:text-slate-400 sm:text-lg">
             I build modern web experiences, develop powerful backend
             systems, and solve technical challenges through thoughtful
             engineering and creative problem-solving.
@@ -165,7 +165,7 @@ export function ServicesSection() {
                   y: -10,
                   transition: { duration: 0.3 },
                 }}
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b1729]/80 p-7 shadow-xl shadow-black/10 backdrop-blur-xl transition-all duration-500 hover:border-cyan-400/30 hover:shadow-cyan-500/10 sm:p-8"
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white/90 p-7 shadow-xl shadow-slate-900/[0.04] backdrop-blur-xl transition-all duration-500 hover:border-cyan-500/30 hover:shadow-cyan-500/10 dark:border-white/[0.08] dark:bg-[#0b1729]/80 dark:shadow-black/10 dark:hover:border-cyan-400/30 sm:p-8"
               >
                 {/* HOVER GRADIENT */}
                 <div
@@ -177,28 +177,28 @@ export function ServicesSection() {
 
                   {/* NUMBER AND ICON */}
                   <div className="mb-9 flex items-center justify-between">
-                    <span className="font-mono text-sm text-slate-500 transition-colors group-hover:text-cyan-400">
+                    <span className="font-mono text-sm text-slate-400 transition-colors group-hover:text-cyan-600 dark:text-slate-500 dark:group-hover:text-cyan-400">
                       / {service.number}
                     </span>
 
                     <div
-                      className={`rounded-xl border border-white/10 bg-white/5 p-3 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 ${service.iconColor}`}
+                      className={`rounded-xl border border-slate-200 bg-slate-50 p-3 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 dark:border-white/10 dark:bg-white/5 ${service.iconColor}`}
                     >
                       <Icon size={27} strokeWidth={1.7} />
                     </div>
                   </div>
 
                   {/* TITLE */}
-                  <h3 className="text-2xl font-bold tracking-tight text-white transition-colors group-hover:text-cyan-300">
+                  <h3 className="text-2xl font-bold tracking-tight text-slate-900 transition-colors group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-300">
                     {service.title}
                   </h3>
 
-                  <p className="mt-2 text-sm font-medium text-slate-400">
+                  <p className="mt-2 text-sm font-medium text-slate-500 transition-colors duration-300 dark:text-slate-400">
                     {service.subtitle}
                   </p>
 
                   {/* DESCRIPTION */}
-                  <p className="mt-6 min-h-[120px] text-sm leading-7 text-slate-400">
+                  <p className="mt-6 min-h-[120px] text-sm leading-7 text-slate-600 transition-colors duration-300 dark:text-slate-400">
                     {service.description}
                   </p>
 
@@ -207,11 +207,11 @@ export function ServicesSection() {
                     {service.features.map((feature) => (
                       <div
                         key={feature}
-                        className="flex items-start gap-3 text-sm text-slate-300"
+                        className="flex items-start gap-3 text-sm text-slate-700 transition-colors duration-300 dark:text-slate-300"
                       >
                         <CheckCircle2
                           size={17}
-                          className="mt-0.5 shrink-0 text-cyan-400"
+                          className="mt-0.5 shrink-0 text-cyan-600 dark:text-cyan-400"
                         />
                         {feature}
                       </div>
@@ -219,8 +219,8 @@ export function ServicesSection() {
                   </div>
 
                   {/* TECHNOLOGIES */}
-                  <div className="mt-8 border-t border-white/10 pt-6">
-                    <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                  <div className="mt-8 border-t border-slate-200 pt-6 transition-colors duration-300 dark:border-white/10">
+                    <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-500">
                       Tools & Technologies
                     </p>
 
@@ -228,7 +228,7 @@ export function ServicesSection() {
                       {service.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-slate-300 transition-colors duration-300 hover:border-cyan-400/30 hover:bg-cyan-400/10 hover:text-cyan-300"
+                          className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-600 transition-colors duration-300 hover:border-cyan-500/30 hover:bg-cyan-500/10 hover:text-cyan-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-cyan-400/30 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-300"
                         >
                           {tech}
                         </span>
@@ -237,20 +237,20 @@ export function ServicesSection() {
                   </div>
 
                   {/* BOTTOM ACCENT */}
-                  <div className="mt-auto mt-8 flex items-center justify-between border-t border-white/10 pt-5">
-                    <span className="text-sm font-medium text-slate-400">
+                  <div className="mt-auto mt-8 flex items-center justify-between border-t border-slate-200 pt-5 transition-colors duration-300 dark:border-white/10">
+                    <span className="text-sm font-medium text-slate-500 dark:text-slate-400">
                       My expertise
                     </span>
 
                     <ArrowUpRight
                       size={20}
-                      className="text-cyan-400 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                      className="text-cyan-600 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 dark:text-cyan-400"
                     />
                   </div>
                 </div>
 
                 {/* ANIMATED BOTTOM BORDER */}
-                <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-500 group-hover:w-full" />
+                <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-500 group-hover:w-full dark:from-cyan-400 dark:to-blue-500" />
               </motion.article>
             );
           })}
@@ -264,11 +264,11 @@ export function ServicesSection() {
           transition={{ duration: 0.7 }}
           className="mt-16 text-center"
         >
-          <p className="text-slate-400">
+          <p className="text-slate-600 transition-colors duration-300 dark:text-slate-400">
             Have an idea or a technical challenge?
           </p>
 
-          {/* UPDATED REACT ROUTER LINK */}
+          {/* REACT ROUTER LINK */}
           <Link
             to="/contact"
             className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-7 py-3.5 font-semibold text-slate-950 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-cyan-500/20"
@@ -280,7 +280,7 @@ export function ServicesSection() {
       </div>
 
       {/* BOTTOM BORDER */}
-      <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
+      <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent dark:via-cyan-400/40" />
     </section>
   );
 }

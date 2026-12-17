@@ -119,18 +119,18 @@ export function ProjectSection() {
     <section
       id="project-list"
       ref={sectionRef}
-      className="relative isolate overflow-hidden bg-[#050b16] px-6 py-24 text-white lg:px-10"
+      className="relative isolate overflow-hidden bg-slate-50 px-6 py-24 text-slate-900 transition-colors duration-300 dark:bg-[#050b16] dark:text-white lg:px-10"
     >
       {/* BACKGROUND DECORATIONS */}
       <div className="pointer-events-none absolute -left-40 top-20 -z-10 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[140px]" />
 
-      <div className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-[400px] w-[400px] rounded-full bg-blue-600/10 blur-[140px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-[400px] w-[400px] rounded-full bg-blue-500/10 blur-[140px] dark:bg-blue-600/10" />
 
       {/* BACKGROUND GRID */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.10]
-        bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)]
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.05] dark:opacity-[0.01]
+        bg-[linear-gradient(to_right,#94a3b8_1px,transparent_1px),linear-gradient(to_bottom,#94a3b8_1px,transparent_1px)]
         bg-[size:4rem_4rem]"
       />
 
@@ -143,22 +143,22 @@ export function ProjectSection() {
           transition={{ duration: 0.7 }}
           className="mx-auto mb-16 max-w-3xl text-center"
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2">
-            <Sparkles size={14} className="text-cyan-400" />
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/5 px-4 py-2 dark:border-cyan-400/20 dark:bg-cyan-400/10">
+            <Sparkles size={14} className="text-cyan-600 dark:text-cyan-400" />
 
-            <span className="text-xs font-semibold tracking-[0.18em] text-cyan-300">
+            <span className="text-xs font-semibold tracking-[0.18em] text-cyan-700 dark:text-cyan-300">
               SELECTED WORK
             </span>
           </div>
 
-          <h2 className="text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h2 className="text-4xl font-black tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl">
             Projects I've{" "}
-            <span className="bg-gradient-to-r from-cyan-300 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-500 via-cyan-600 to-blue-600 bg-clip-text text-transparent dark:from-cyan-300 dark:via-cyan-400 dark:to-blue-500">
               brought to life.
             </span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-400 sm:text-base">
             A showcase of digital experiences I've designed and developed.
             Each project represents creativity, problem-solving, and my
             passion for building useful products.
@@ -173,12 +173,12 @@ export function ProjectSection() {
           className="mb-8 flex flex-wrap items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3">
-            <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/10 p-2.5 text-cyan-400">
+            <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/10 p-2.5 text-cyan-700 dark:border-cyan-400/20 dark:bg-cyan-400/10 dark:text-cyan-400">
               <Layers3 size={19} />
             </div>
 
             <div>
-              <p className="text-sm font-bold text-white">
+              <p className="text-sm font-bold text-slate-900 dark:text-white">
                 Featured Projects
               </p>
 
@@ -188,7 +188,7 @@ export function ProjectSection() {
             </div>
           </div>
 
-          <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-medium text-slate-400">
+          <span className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400">
             {projectData.length} Projects
           </span>
         </motion.div>
@@ -208,10 +208,10 @@ export function ProjectSection() {
                 y: -10,
                 transition: { duration: 0.3 },
               }}
-              className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a1628]/90 shadow-xl shadow-black/20 transition-all duration-300 hover:border-cyan-400/40 hover:shadow-cyan-500/10"
+              className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60 transition-all duration-300 hover:border-cyan-400/50 hover:shadow-cyan-500/10 dark:border-white/[0.08] dark:bg-[#0a1628]/90 dark:shadow-black/20 dark:hover:border-cyan-400/40"
             >
               {/* IMAGE CONTAINER */}
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#111d30]">
+              <div className="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-[#111d30]">
 
                 <motion.img
                   src={project.image}
@@ -242,7 +242,7 @@ export function ProjectSection() {
                 </div>
 
                 {/* HOVER ICON */}
-                <div className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-400/20 opacity-0 scale-75 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
+                <div className="absolute bottom-5 right-5 flex h-11 w-11 scale-75 items-center justify-center rounded-full bg-cyan-400 text-slate-950 opacity-0 shadow-lg shadow-cyan-400/20 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
                   <ArrowUpRight size={21} />
                 </div>
               </div>
@@ -253,22 +253,22 @@ export function ProjectSection() {
                 {/* TITLE */}
                 <div className="mb-3 flex items-start justify-between gap-3">
                   <div>
-                    <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-400">
+                    <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-400">
                       {project.category}
                     </p>
 
-                    <h3 className="text-xl font-bold text-white transition-colors duration-300 group-hover:text-cyan-300">
+                    <h3 className="text-xl font-bold text-slate-900 transition-colors duration-300 group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-300">
                       {project.title}
                     </h3>
                   </div>
 
-                  <div className="rounded-xl border border-white/10 bg-white/[0.04] p-2 text-slate-400 transition-all duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/10 group-hover:text-cyan-400">
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-500 transition-all duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-500/10 group-hover:text-cyan-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400 dark:group-hover:text-cyan-400">
                     <Code2 size={18} />
                   </div>
                 </div>
 
                 {/* DESCRIPTION */}
-                <p className="min-h-[84px] text-sm leading-7 text-slate-400">
+                <p className="min-h-[84px] text-sm leading-7 text-slate-600 dark:text-slate-400">
                   {project.description}
                 </p>
 
@@ -277,7 +277,7 @@ export function ProjectSection() {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-lg border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-slate-300 transition-all duration-300 hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-cyan-300"
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-medium text-slate-600 transition-all duration-300 hover:border-cyan-400/40 hover:bg-cyan-500/10 hover:text-cyan-700 dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-300"
                     >
                       {tech}
                     </span>
@@ -285,7 +285,7 @@ export function ProjectSection() {
                 </div>
 
                 {/* DIVIDER */}
-                <div className="my-6 h-px bg-white/[0.08]" />
+                <div className="my-6 h-px bg-slate-200 dark:bg-white/[0.08]" />
 
                 {/* PROJECT LINKS */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -305,7 +305,7 @@ export function ProjectSection() {
                       />
                     </a>
                   ) : (
-                    <span className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-xs font-semibold text-slate-500">
+                    <span className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-500">
                       Live link coming soon
                     </span>
                   )}
@@ -317,7 +317,7 @@ export function ProjectSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${project.title} source code`}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-slate-400 transition-all duration-300 hover:scale-110 hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-cyan-300"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition-all duration-300 hover:scale-110 hover:border-cyan-400/40 hover:bg-cyan-500/10 hover:text-cyan-700 dark:border-white/10 dark:text-slate-400 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-300"
                     >
                       <FaGithub size={19} />
                     </a>
@@ -340,23 +340,22 @@ export function ProjectSection() {
           transition={{ delay: 0.6, duration: 0.7 }}
           className="mt-16 text-center"
         >
-          <p className="mb-5 text-sm text-slate-400">
+          <p className="mb-5 text-sm text-slate-600 dark:text-slate-400">
             Have an idea you'd like to bring to life?
           </p>
 
-          {/* UPDATED REACT ROUTER LINK */}
+          {/* REACT ROUTER LINK */}
           <MotionLink
             to="/contact"
             whileHover={{ scale: 1.05, y: -3 }}
             whileTap={{ scale: 0.96 }}
-            className="inline-flex items-center gap-3 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-7 py-3.5 text-sm font-bold text-cyan-300 transition hover:bg-cyan-400 hover:text-slate-950"
+            className="inline-flex items-center gap-3 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-7 py-3.5 text-sm font-bold text-cyan-700 transition hover:bg-cyan-500 hover:text-slate-950 dark:border-cyan-400/30 dark:bg-cyan-400/10 dark:text-cyan-300 dark:hover:bg-cyan-400 dark:hover:text-slate-950"
           >
             Let's Build Something
 
             <ArrowUpRight size={18} />
           </MotionLink>
         </motion.div>
-
       </div>
     </section>
   );
